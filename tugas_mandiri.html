@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Mandiri - API Todos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #1976D2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .selesai {
+            color: green;
+            font-weight: bold;
+        }
+
+        .belum {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Daftar Tugas (JSONPlaceholder)</h2>
+
+    <button onclick="loadData()">
+        Tampilkan Daftar Tugas
+    </button>
+
+    <table id="tabelTodo" style="display:none;">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul Tugas</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="isiTabel">
+
+        </tbody>
+    </table>
+
+<script>
+
+function loadData(){
+
+    fetch("https://jsonplaceholder.typicode.com/todos")
+    .then(response => response.json())
+    .then(data =>{
+
+        let html = "";
+
+        data.forEach((item,index)=>{
+
+            let status = "";
+
+            if(item.completed){
+                status = '<span class="selesai">[Selesai]</span>';
+            }else{
+                status = '<span class="belum">[Belum Selesai]</span>';
+            }
+
+            html += `
+                <tr>
+                    <td>${index+1}</td>
+                    <td>${item.title}</td>
+                    <td>${status}</td>
+                </tr>
+            `;
+
+        });
+
+        document.getElementById("isiTabel").innerHTML = html;
+        document.getElementById("tabelTodo").style.display="table";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
